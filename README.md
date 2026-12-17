@@ -12,6 +12,7 @@ It was built as a 3-week full-stack development internship deliverable, then har
 ## Table of contents
 
 - [Overview](#overview)
+- [My contributions](#my-contributions)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
@@ -38,6 +39,15 @@ The platform has two user roles from the moment someone signs up:
 - **Investors** create an investment profile (interests, stage preference, ticket size, portfolio), browse and message startups, and track deal-related payments.
 
 Every feature that looks interactive in the UI is backed by a real API call — there's no mock data or fake local state pretending to be a backend. Messages persist and arrive in real time over WebSockets. Payments go through a simulated settlement pipeline that mimics a real payment gateway's pending → completed/failed lifecycle. Video calls use real WebRTC peer connections, not a canned animation.
+
+## My contributions
+
+This repository is a fork of [Asakusa-k/Nexus](https://github.com/Asakusa-k/Nexus), which provided the original React + TypeScript front end with mock data. My 20 commits on top of it ([compare view](https://github.com/Asakusa-k/Nexus/compare/main...ahmedabbas52233-a11y:Nexus:main)) added:
+
+- **The whole backend** (`backend/`): Express server, SQLite data layer, JWT auth with email-based 2FA, sanitisation and validation middleware, and routes/controllers for auth, profiles, messages, meetings, documents and transactions.
+- **Real-time features:** a Socket.IO server and client context for chat and presence, and a WebRTC video/audio call modal.
+- **New front-end features:** meetings page with a scheduling modal, payments page, document e-signature modal, notifications context, an error boundary, and an API service layer (`src/services/api.ts`) that replaced mock data on every page.
+- **Quality and delivery:** fixes for build, lint, type and accessibility errors; CI and GitHub Pages deploy workflows; a Dockerfile, Render config and a Postman collection.
 
 ## Features
 
