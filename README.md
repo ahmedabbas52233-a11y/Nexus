@@ -1,6 +1,6 @@
-# Nexus — Investor & Entrepreneur Collaboration Platform
+# Nexus: Investor & Entrepreneur Collaboration Platform
 
-**Nexus** is a full-stack web platform that connects entrepreneurs and investors in one place — profiles, real-time chat, video calls, meeting scheduling, a document chamber with e-signatures, and a sandbox payment gateway, all wrapped in role-based dashboards with production-grade security.
+**Nexus** is a full-stack web platform that connects entrepreneurs and investors in one place: profiles, real-time chat, video calls, meeting scheduling, a document chamber with e-signatures, and a sandbox payment gateway, all wrapped in role-based dashboards with production-grade security.
 
 It was built as a 3-week full-stack development internship deliverable, then hardened past the original brief: every core module was fixed, tested against a live backend, and reviewed for the kind of gaps a real code review would catch (broken async DB calls, silent UI failures, missing input validation, unprotected secrets, and more).
 
@@ -31,14 +31,14 @@ It was built as a 3-week full-stack development internship deliverable, then har
 
 ## Overview
 
-Nexus solves a simple problem: entrepreneurs and investors need a single workspace to find each other, talk, meet, share documents, and move money — instead of juggling email, a separate video tool, a separate e-signature service, and a spreadsheet for tracking who they've talked to.
+Nexus solves a simple problem: entrepreneurs and investors need a single workspace to find each other, talk, meet, share documents, and move money, instead of juggling email, a separate video tool, a separate e-signature service, and a spreadsheet for tracking who they've talked to.
 
 The platform has two user roles from the moment someone signs up:
 
 - **Entrepreneurs** create a startup profile (pitch summary, funding needed, industry, team size), browse and message investors, and manage documents/payments for their raise.
 - **Investors** create an investment profile (interests, stage preference, ticket size, portfolio), browse and message startups, and track deal-related payments.
 
-Every feature that looks interactive in the UI is backed by a real API call — there's no mock data or fake local state pretending to be a backend. Messages persist and arrive in real time over WebSockets. Payments go through a simulated settlement pipeline that mimics a real payment gateway's pending → completed/failed lifecycle. Video calls use real WebRTC peer connections, not a canned animation.
+Every feature that looks interactive in the UI is backed by a real API call: there's no mock data or fake local state pretending to be a backend. Messages persist and arrive in real time over WebSockets. Payments go through a simulated settlement pipeline that mimics a real payment gateway's pending → completed/failed lifecycle. Video calls use real WebRTC peer connections, not a canned animation.
 
 ## My contributions
 
@@ -77,19 +77,19 @@ This repository is a fork of [Asakusa-k/Nexus](https://github.com/Asakusa-k/Nexu
 
 ### 📅 Meeting scheduling
 - Calendar view (`react-calendar`) with meeting-day markers
-- Conflict detection — you can't double-book a time slot
+- Conflict detection: you can't double-book a time slot
 - Request → accept/decline workflow
 - "Schedule Meeting" available directly from any profile
 
 ### 📁 Document chamber
-- Drag-and-drop or click-to-browse upload (PDF, DOC, DOCX, PNG, JPG — 10MB limit, enforced both client- and server-side)
+- Drag-and-drop or click-to-browse upload (PDF, DOC, DOCX, PNG, JPG: 10MB limit, enforced both client- and server-side)
 - Inline preview for PDFs and images
-- Canvas-based e-signature pad — signatures are stored per document
+- Canvas-based e-signature pad: signatures are stored per document
 - Delete with ownership checks
 
 ### 💳 Payments (sandbox)
 - Deposit / withdraw / transfer transaction types
-- Simulated gateway settlement: every transaction starts `pending` and asynchronously resolves to `completed` or `failed`, pushed to the client live over WebSockets — mirroring how a real Stripe/PayPal webhook would behave
+- Simulated gateway settlement: every transaction starts `pending` and asynchronously resolves to `completed` or `failed`, pushed to the client live over WebSockets, mirroring how a real Stripe/PayPal webhook would behave
 - Full transaction history with running balance
 
 ### 🔔 Notifications
@@ -130,11 +130,11 @@ This repository is a fork of [Asakusa-k/Nexus](https://github.com/Asakusa-k/Nexu
 | Validation | express-validator |
 | Security | Helmet, express-rate-limit, custom XSS sanitizer |
 | File uploads | Multer |
-| Email | Nodemailer (falls back to console logging in dev — no SMTP account required to test 2FA/password reset) |
+| Email | Nodemailer (falls back to console logging in dev: no SMTP account required to test 2FA/password reset) |
 
 **Infrastructure**
 - Frontend deploys to **GitHub Pages** (`.github/workflows/deploy.yml` + `.github/workflows/ci.yml` included)
-- Backend deploys via **Docker** — works on Back4app Containers (no credit card required), Fly.io, or Render (`backend/Dockerfile`, `backend/render.yaml`, `backend/Procfile` all included, pick one)
+- Backend deploys via **Docker**: works on Back4app Containers (no credit card required), Fly.io, or Render (`backend/Dockerfile`, `backend/render.yaml`, `backend/Procfile` all included, pick one)
 
 ## Architecture
 
@@ -219,7 +219,7 @@ cd backend && npm install && cd ..
 cp backend/.env.example backend/.env
 # at minimum, set JWT_SECRET to a long random string
 
-# Frontend (optional — defaults to localhost:5000)
+# Frontend (optional: defaults to localhost:5000)
 cp .env.example .env
 ```
 
@@ -228,11 +228,11 @@ See [Environment variables](#environment-variables) for details.
 ### 3. Run it
 
 ```bash
-# Terminal 1 — backend, starts on :5000
+# Terminal 1: backend, starts on :5000
 cd backend
 npm run dev
 
-# Terminal 2 — frontend, starts on :5173
+# Terminal 2: frontend, starts on :5173
 npm run dev
 ```
 
@@ -248,7 +248,7 @@ Open `http://localhost:5173`. Use the "Demo Accounts" buttons on the login page 
 | `JWT_SECRET` | **Yes** | Long random string used to sign JWTs |
 | `JWT_EXPIRE` | No | Token lifetime, e.g. `7d` |
 | `FRONTEND_URL` | Production | Comma-separated allowed CORS origins; also used to build password-reset links |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` | No | Real email delivery for 2FA/password-reset. If unset, emails are printed to the server console instead — the full flow still works for local testing |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` | No | Real email delivery for 2FA/password-reset. If unset, emails are printed to the server console instead: the full flow still works for local testing |
 
 **`.env` (frontend root)**
 
@@ -292,27 +292,27 @@ Connect with `io(SOCKET_URL, { auth: { token: <jwt> } })`.
 - Rate limiting: strict on `/api/auth/*`, general limiter on all other routes
 - Global request-body sanitization strips script tags, event-handler attributes, and `javascript:` URIs
 - `express-validator` on every write endpoint (auth, meetings, transactions, messages, document signing)
-- Ownership checks on meetings, documents, and transactions — users can only read/modify their own
+- Ownership checks on meetings, documents, and transactions: users can only read/modify their own
 - File uploads restricted by MIME type and size (10MB) both client- and server-side
 - Secrets, the SQLite database, and uploaded files are gitignored at both the root and backend level
 - `trust proxy` enabled in production so rate limiting sees real client IPs behind Render's/Heroku's reverse proxy
 
 ## Deployment
 
-**Backend — three options, pick based on whether you have a credit card:**
-- **No card:** [Back4app Containers](https://www.back4app.com) — deploys from `backend/Dockerfile`, free tier with no card at signup. Recommended default.
-- **Have a card, want it free:** Render — `backend/render.yaml` + `backend/Procfile`, a one-time $1 verification hold but no ongoing charge on the free instance type.
-- **Have a card, want real persistent storage:** Fly.io — same `backend/Dockerfile`, add a volume with `fly volumes create`, real usage-based billing.
+**Backend: three options, pick based on whether you have a credit card:**
+- **No card:** [Back4app Containers](https://www.back4app.com), deploys from `backend/Dockerfile`, free tier with no card at signup. Recommended default.
+- **Have a card, want it free:** Render, `backend/render.yaml` + `backend/Procfile`, a one-time $1 verification hold but no ongoing charge on the free instance type.
+- **Have a card, want real persistent storage:** Fly.io, same `backend/Dockerfile`, add a volume with `fly volumes create`, real usage-based billing.
 
-**Frontend (GitHub Pages)** — `.github/workflows/deploy.yml` builds and deploys `dist/` automatically on push to `main`. Set `VITE_API_URL` and `VITE_SOCKET_URL` as GitHub Actions repo secrets (Settings → Secrets and variables → Actions) pointing at your deployed backend URL, then push/re-run the workflow. `.github/workflows/ci.yml` runs type-check/lint/build/backend-smoke-test on every PR.
+**Frontend (GitHub Pages)**: `.github/workflows/deploy.yml` builds and deploys `dist/` automatically on push to `main`. Set `VITE_API_URL` and `VITE_SOCKET_URL` as GitHub Actions repo secrets (Settings → Secrets and variables → Actions) pointing at your deployed backend URL, then push/re-run the workflow. `.github/workflows/ci.yml` runs type-check/lint/build/backend-smoke-test on every PR.
 
 Full step-by-step instructions for all three backend options are in [`backend/README.md`](backend/README.md#deployment).
 
 ## Known limitations
 
-- **Uploaded documents and the SQLite database live on local disk**, not S3/a managed database. On platforms with an ephemeral filesystem (Render free tier, and possibly Back4app's free tier — unconfirmed) files/data are lost on redeploy/restart. Fly.io with a mounted volume is the only one of the three deployment options with confirmed real persistence. Fine for a demo either way, not for durable production use without upgrading this.
+- **Uploaded documents and the SQLite database live on local disk**, not S3/a managed database. On platforms with an ephemeral filesystem (Render free tier, and possibly Back4app's free tier: unconfirmed) files/data are lost on redeploy/restart. Fly.io with a mounted volume is the only one of the three deployment options with confirmed real persistence. Fine for a demo either way, not for durable production use without upgrading this.
 - **WebRTC has no TURN server**, only public STUN. Calls work reliably on the same network or straightforward NATs; some symmetric/corporate NATs may fail to connect.
-- **Payments are a simulated sandbox**, not a live Stripe/PayPal integration — intentional, matching the "mock integration" scope of the project.
+- **Payments are a simulated sandbox**, not a live Stripe/PayPal integration: intentional, matching the "mock integration" scope of the project.
 - **2FA/password-reset emails** print to the server console unless real SMTP credentials are configured.
 
 ## Topics
@@ -321,4 +321,4 @@ Full step-by-step instructions for all three backend options are in [`backend/RE
 
 ## License
 
-This project was built as an educational full-stack development internship deliverable. No license has been formally assigned — contact the repository owner before reuse.
+This project was built as an educational full-stack development internship deliverable. No license has been formally assigned: contact the repository owner before reuse.
