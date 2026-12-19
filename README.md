@@ -1,6 +1,6 @@
 # Nexus: Investor & Entrepreneur Collaboration Platform
 
-**Nexus** is a full-stack web platform that connects entrepreneurs and investors in one place: profiles, real-time chat, video calls, meeting scheduling, a document chamber with e-signatures, and a sandbox payment gateway, all wrapped in role-based dashboards with production-grade security.
+**Nexus** is a full-stack web platform that connects entrepreneurs and investors in one place: profiles, real-time chat, video calls, meeting scheduling, a document chamber with e-signatures, and a sandbox payment gateway, all in role-based dashboards with JWT auth, ownership checks, 2FA and rate limiting.
 
 It was built as a 3-week full-stack development internship deliverable, then hardened past the original brief: every core module was fixed, tested against a live backend, and reviewed for the kind of gaps a real code review would catch (broken async DB calls, silent UI failures, missing input validation, unprotected secrets, and more).
 
