@@ -5,7 +5,7 @@ const { hashPassword, comparePassword, generateAvatar } = require('../utils/help
 const { sendMail } = require('../utils/mailer');
 
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRE });
+  return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRE || '7d' });
 };
 
 const generateOtp = () => String(Math.floor(100000 + Math.random() * 900000));
