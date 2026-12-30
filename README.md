@@ -2,10 +2,9 @@
 
 **Nexus** is a full-stack web platform that connects entrepreneurs and investors in one place: profiles, real-time chat, video calls, meeting scheduling, a document chamber with e-signatures, and a sandbox payment gateway, all in role-based dashboards with JWT auth, ownership checks, 2FA and rate limiting.
 
-It was built as a 3-week full-stack development internship deliverable, then hardened past the original brief: every core module was fixed, tested against a live backend, and reviewed for the kind of gaps a real code review would catch (broken async DB calls, silent UI failures, missing input validation, unprotected secrets, and more).
+I built it during a 3-week full-stack internship, then kept working on it: I fixed and tested each module against the running backend, including broken async database calls, UI errors that failed silently, missing input validation and secrets left in code.
 
-> 🔗 **Live demo:** [nexus-iota-five.vercel.app](https://nexus-iota-five.vercel.app/login)
-> 📦 **Source:** [github.com/Asakusa-k/Nexus](https://github.com/Asakusa-k/Nexus)
+**Live demo:** [nexus-iota-five.vercel.app](https://nexus-iota-five.vercel.app/login) · **Forked from:** [Asakusa-k/Nexus](https://github.com/Asakusa-k/Nexus)
 
 ---
 
@@ -31,14 +30,14 @@ It was built as a 3-week full-stack development internship deliverable, then har
 
 ## Overview
 
-Nexus solves a simple problem: entrepreneurs and investors need a single workspace to find each other, talk, meet, share documents, and move money, instead of juggling email, a separate video tool, a separate e-signature service, and a spreadsheet for tracking who they've talked to.
+Nexus gives entrepreneurs and investors one place to find each other, talk, meet, share documents and send payments, instead of using email, a video tool, an e-signature service and a spreadsheet.
 
 The platform has two user roles from the moment someone signs up:
 
 - **Entrepreneurs** create a startup profile (pitch summary, funding needed, industry, team size), browse and message investors, and manage documents/payments for their raise.
 - **Investors** create an investment profile (interests, stage preference, ticket size, portfolio), browse and message startups, and track deal-related payments.
 
-Every feature that looks interactive in the UI is backed by a real API call: there's no mock data or fake local state pretending to be a backend. Messages persist and arrive in real time over WebSockets. Payments go through a simulated settlement pipeline that mimics a real payment gateway's pending → completed/failed lifecycle. Video calls use real WebRTC peer connections, not a canned animation.
+Every interactive part of the UI calls the API; there is no mock data. Messages are saved and arrive in real time over WebSockets. Payments go through a simulated settlement step that moves from pending to completed or failed, like a real gateway. Video calls use WebRTC peer connections.
 
 ## My contributions
 
@@ -51,7 +50,7 @@ This repository is a fork of [Asakusa-k/Nexus](https://github.com/Asakusa-k/Nexu
 
 ## Features
 
-### 🔐 Authentication & profiles
+### Authentication & profiles
 - JWT-based auth with bcrypt password hashing
 - Role-based registration and dashboards (entrepreneur vs. investor)
 - Editable profiles with role-specific fields (startup details / investment criteria)
@@ -59,44 +58,44 @@ This repository is a fork of [Asakusa-k/Nexus](https://github.com/Asakusa-k/Nexu
 - Forgot/reset password flow with time-limited, hashed single-use tokens
 - Authenticated "change password" flow
 
-### 🤝 Discovery & connections
+### Discovery & connections
 - Browse real, live directories of registered investors and entrepreneurs
 - Search and filter by industry, investment stage, and interests
 - Detailed public profile pages for every user
 
-### 💬 Real-time messaging
+### Real-time messaging
 - Persistent conversation history, delivered live over Socket.IO
 - Online/offline presence indicators
 - Typing indicators
 - Unread counts surfaced in the notifications bell and sidebar
 
-### 📞 Video & audio calling
+### Video & audio calling
 - Peer-to-peer WebRTC calls, signaled over the same Socket.IO connection as chat
 - Invite, accept, reject, and end-call flows
 - In-call mute and camera toggle
 
-### 📅 Meeting scheduling
+### Meeting scheduling
 - Calendar view (`react-calendar`) with meeting-day markers
 - Conflict detection: you can't double-book a time slot
 - Request → accept/decline workflow
 - "Schedule Meeting" available directly from any profile
 
-### 📁 Document chamber
+### Document chamber
 - Drag-and-drop or click-to-browse upload (PDF, DOC, DOCX, PNG, JPG: 10MB limit, enforced both client- and server-side)
 - Inline preview for PDFs and images
 - Canvas-based e-signature pad: signatures are stored per document
 - Delete with ownership checks
 
-### 💳 Payments (sandbox)
+### Payments (sandbox)
 - Deposit / withdraw / transfer transaction types
 - Simulated gateway settlement: every transaction starts `pending` and asynchronously resolves to `completed` or `failed`, pushed to the client live over WebSockets, mirroring how a real Stripe/PayPal webhook would behave
 - Full transaction history with running balance
 
-### 🔔 Notifications
+### Notifications
 - Real-time, driven by the same socket events that power chat, payments, and calls
 - Unread badges on the navbar bell and sidebar
 
-### 🛡️ Security
+### Security
 - Rate limiting (stricter on auth endpoints, general limiter on everything else)
 - Global request-body sanitization against XSS payloads
 - `express-validator` input validation on every write endpoint
@@ -111,9 +110,9 @@ This repository is a fork of [Asakusa-k/Nexus](https://github.com/Asakusa-k/Nexu
 | | |
 |---|---|
 | Framework | React 18 + TypeScript |
-| Build tool | Vite |
+| Build tool | Vite 8 |
 | Styling | Tailwind CSS |
-| Routing | React Router v6 |
+| Routing | React Router 7 |
 | Real-time | Socket.IO Client |
 | Calendar | react-calendar |
 | File upload | react-dropzone |
